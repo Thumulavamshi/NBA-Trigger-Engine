@@ -1,0 +1,869 @@
+═══════════════════════════════════════════════════════════════════════════════
+                    NBA Alerts System - API Test Results
+═══════════════════════════════════════════════════════════════════════════════
+Generated: 2026-01-08T10:34:17.559Z
+Base URL: http://localhost:3000
+═══════════════════════════════════════════════════════════════════════════════
+
+📊 SUMMARY
+───────────────────────────────────────────────────────────────────────────────
+Total Tests:  18
+Passed:       18
+Failed:       0
+Duration:     10905ms
+Success Rate: 100.0%
+
+═══════════════════════════════════════════════════════════════════════════════
+                           DETAILED RESPONSES
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ GET /health
+───────────────────────────────────────────────────────────────────────────────
+Status:   200
+Duration: 3160ms
+Success:  true
+
+Response:
+```json
+{
+  "status": "ok",
+  "oddsHealthy": true,
+  "nbaDataHealthy": true,
+  "availableOddsFetchers": [
+    "TheOddsAPI"
+  ],
+  "hasOddsApiKey": true,
+  "hasBallDontLieApiKey": true
+}
+```
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ GET /triggers
+───────────────────────────────────────────────────────────────────────────────
+Status:   200
+Duration: 8ms
+Success:  true
+
+Response:
+```json
+{
+  "count": 5,
+  "triggers": [
+    {
+      "triggerId": "scoring-run-10-120s",
+      "sport": "NBA",
+      "triggerName": "10+ Point Scoring Run (2 Minutes)",
+      "description": "One team scores 10 or more unanswered points within 120 seconds",
+      "conditionType": "scoring_run",
+      "parameters": {
+        "points": 10,
+        "timeWindowSeconds": 120,
+        "unanswered": true,
+        "minPointsPerPossession": 2
+      },
+      "outcomeType": "full_game_total",
+      "isRepeatable": true,
+      "isActive": true,
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "triggerId": "scoring-drought-180s",
+      "sport": "NBA",
+      "triggerName": "Scoring Drought (3+ Minutes)",
+      "description": "No points scored by either team for 3 or more minutes",
+      "conditionType": "scoring_drought",
+      "parameters": {
+        "droughtDurationSeconds": 180,
+        "bothTeams": true,
+        "minimumQuarter": 1
+      },
+      "outcomeType": "full_game_total",
+      "isRepeatable": true,
+      "isActive": true,
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "triggerId": "scoring-run-15-180s",
+      "sport": "NBA",
+      "triggerName": "15+ Point Scoring Run (3 Minutes)",
+      "description": "One team scores 15 or more unanswered points within 180 seconds",
+      "conditionType": "scoring_run",
+      "parameters": {
+        "points": 15,
+        "timeWindowSeconds": 180,
+        "unanswered": true,
+        "minPointsPerPossession": 2
+      },
+      "outcomeType": "full_game_total",
+      "isRepeatable": true,
+      "isActive": true,
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "triggerId": "scoring-run-8-60s",
+      "sport": "NBA",
+      "triggerName": "Quick 8-Point Burst (1 Minute)",
+      "description": "One team scores 8 or more points within 60 seconds",
+      "conditionType": "scoring_run",
+      "parameters": {
+        "points": 8,
+        "timeWindowSeconds": 60,
+        "unanswered": false,
+        "minPointsPerPossession": 2
+      },
+      "outcomeType": "full_game_total",
+      "isRepeatable": true,
+      "isActive": true,
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "triggerId": "scoring-drought-240s",
+      "sport": "NBA",
+      "triggerName": "Extended Scoring Drought (4+ Minutes)",
+      "description": "No points scored by either team for 4 or more minutes",
+      "conditionType": "scoring_drought",
+      "parameters": {
+        "droughtDurationSeconds": 240,
+        "bothTeams": true,
+        "minimumQuarter": 2
+      },
+      "outcomeType": "full_game_total",
+      "isRepeatable": true,
+      "isActive": true,
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    }
+  ]
+}
+```
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ GET /games/live
+───────────────────────────────────────────────────────────────────────────────
+Status:   200
+Duration: 804ms
+Success:  true
+
+Response:
+```json
+{
+  "count": 0,
+  "games": []
+}
+```
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ GET /games/live?includeScheduled=true
+───────────────────────────────────────────────────────────────────────────────
+Status:   200
+Duration: 1341ms
+Success:  true
+
+Response:
+```json
+{
+  "count": 4,
+  "games": [
+    {
+      "gameId": "IND@CHA-2026-01-08",
+      "homeTeam": "CHA",
+      "awayTeam": "IND",
+      "currentQuarter": 0,
+      "gameClockSeconds": 0,
+      "homeScore": 0,
+      "awayScore": 0,
+      "gameStatus": "scheduled",
+      "scheduledStartTime": "2026-01-09T00:00:00.000Z",
+      "lastUpdated": "2026-01-08T10:34:09.451Z"
+    },
+    {
+      "gameId": "MIA@CHI-2026-01-08",
+      "homeTeam": "CHI",
+      "awayTeam": "MIA",
+      "currentQuarter": 0,
+      "gameClockSeconds": 0,
+      "homeScore": 0,
+      "awayScore": 0,
+      "gameStatus": "scheduled",
+      "scheduledStartTime": "2026-01-09T01:00:00.000Z",
+      "lastUpdated": "2026-01-08T10:34:09.451Z"
+    },
+    {
+      "gameId": "CLE@MIN-2026-01-08",
+      "homeTeam": "MIN",
+      "awayTeam": "CLE",
+      "currentQuarter": 0,
+      "gameClockSeconds": 0,
+      "homeScore": 0,
+      "awayScore": 0,
+      "gameStatus": "scheduled",
+      "scheduledStartTime": "2026-01-09T01:00:00.000Z",
+      "lastUpdated": "2026-01-08T10:34:09.451Z"
+    },
+    {
+      "gameId": "DAL@UTA-2026-01-08",
+      "homeTeam": "UTA",
+      "awayTeam": "DAL",
+      "currentQuarter": 0,
+      "gameClockSeconds": 0,
+      "homeScore": 0,
+      "awayScore": 0,
+      "gameStatus": "scheduled",
+      "scheduledStartTime": "2026-01-09T02:00:00.000Z",
+      "lastUpdated": "2026-01-08T10:34:09.451Z"
+    }
+  ]
+}
+```
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ GET /odds/games
+───────────────────────────────────────────────────────────────────────────────
+Status:   200
+Duration: 832ms
+Success:  true
+
+Response:
+```json
+{
+  "count": 4,
+  "games": [
+    {
+      "gameId": "16c6e536fd0f3a251ee2b6e8807832e6",
+      "homeTeam": "Charlotte Hornets",
+      "awayTeam": "Indiana Pacers",
+      "commenceTime": "2026-01-09T00:10:00Z"
+    },
+    {
+      "gameId": "7bcad05d6ff7247eaa8fd694ffe827b3",
+      "homeTeam": "Chicago Bulls",
+      "awayTeam": "Miami Heat",
+      "commenceTime": "2026-01-09T01:10:00Z"
+    },
+    {
+      "gameId": "fdd3ebdae1beac4dfc09061dcb7ce0e9",
+      "homeTeam": "Minnesota Timberwolves",
+      "awayTeam": "Cleveland Cavaliers",
+      "commenceTime": "2026-01-09T01:10:00Z"
+    },
+    {
+      "gameId": "93750e3dac26e8d8a90b95acd35b7cc1",
+      "homeTeam": "Utah Jazz",
+      "awayTeam": "Dallas Mavericks",
+      "commenceTime": "2026-01-09T02:10:00Z"
+    }
+  ]
+}
+```
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ GET /state/games
+───────────────────────────────────────────────────────────────────────────────
+Status:   200
+Duration: 168ms
+Success:  true
+
+Response:
+```json
+{
+  "count": 10,
+  "states": [
+    {
+      "gameId": "DAL@UTA-2026-01-08",
+      "homeTeam": "UTA",
+      "awayTeam": "DAL",
+      "currentQuarter": 0,
+      "gameClockSeconds": 0,
+      "homeScore": 0,
+      "awayScore": 0,
+      "gameStatus": "scheduled",
+      "scheduledStartTime": "2026-01-09T02:00:00.000Z",
+      "actualStartTime": null,
+      "lastUpdated": "2026-01-08T10:34:09.603Z",
+      "scoreHistory": [
+        {
+          "awayScore": 0,
+          "homeScore": 0,
+          "recordedAt": "2026-01-08T10:31:10.879Z",
+          "currentQuarter": 0,
+          "gameClockSeconds": 0
+        }
+      ],
+      "rollingWindows": {},
+      "triggersFired": [],
+      "lastEvaluationAt": null,
+      "createdAt": "2026-01-08T10:31:10.981Z",
+      "updatedAt": "2026-01-08T10:34:09.690Z"
+    },
+    {
+      "gameId": "CLE@MIN-2026-01-08",
+      "homeTeam": "MIN",
+      "awayTeam": "CLE",
+      "currentQuarter": 0,
+      "gameClockSeconds": 0,
+      "homeScore": 0,
+      "awayScore": 0,
+      "gameStatus": "scheduled",
+      "scheduledStartTime": "2026-01-09T01:00:00.000Z",
+      "actualStartTime": null,
+      "lastUpdated": "2026-01-08T10:34:09.603Z",
+      "scoreHistory": [
+        {
+          "awayScore": 0,
+          "homeScore": 0,
+          "recordedAt": "2026-01-08T10:31:10.879Z",
+          "currentQuarter": 0,
+          "gameClockSeconds": 0
+        }
+      ],
+      "rollingWindows": {},
+      "triggersFired": [],
+      "lastEvaluationAt": null,
+      "createdAt": "2026-01-08T10:31:10.981Z",
+      "updatedAt": "2026-01-08T10:34:09.690Z"
+    },
+    {
+      "gameId": "MIA@CHI-2026-01-08",
+      "homeTeam": "CHI",
+      "awayTeam": "MIA",
+      "currentQuarter": 0,
+      "gameClockSeconds": 0,
+      "homeScore": 0,
+      "awayScore": 0,
+      "gameStatus": "scheduled",
+      "scheduledStartTime": "2026-01-09T01:00:00.000Z",
+      "actualStartTime": null,
+      "lastUpdated": "2026-01-08T10:34:09.603Z",
+      "scoreHistory": [
+        {
+          "awayScore": 0,
+          "homeScore": 0,
+          "recordedAt": "2026-01-08T10:31:10.879Z",
+          "currentQuarter": 0,
+          "gameClockSeconds": 0
+        }
+      ],
+      "rollingWindows": {},
+      "triggersFired": [],
+      "lastEvaluationAt": null,
+      "createdAt": "2026-01-08T10:31:10.981Z",
+      "updatedAt": "2026-01-08T10:34:09.690Z"
+    },
+    {
+      "gameId": "IND@CHA-2026-01-08",
+      "homeTeam": "CHA",
+      "awayTeam": "IND",
+      "currentQuarter": 0,
+      "gameClockSeconds": 0,
+      "homeScore": 0,
+      "awayScore": 0,
+      "gameStatus": "scheduled",
+      "scheduledStartTime": "2026-01-09T00:00:00.000Z",
+      "actualStartTime": null,
+      "lastUpdated": "2026-01-08T10:34:09.603Z",
+      "scoreHistory": [
+        {
+          "awayScore": 0,
+          "homeScore": 0,
+          "recordedAt": "2026-01-08T10:31:10.879Z",
+          "currentQuarter": 0,
+          "gameClockSeconds": 0
+        }
+      ],
+      "rollingWindows": {},
+      "triggersFired": [],
+      "lastEvaluationAt": null,
+      "createdAt": "2026-01-08T10:31:10.981Z",
+      "updatedAt": "2026-01-08T10:34:09.690Z"
+    },
+    {
+      "gameId": "CLE@IND-2026-01-06",
+      "homeTeam": "IND",
+      "awayTeam": "CLE",
+      "currentQuarter": 4,
+      "gameClockSeconds": 0,
+      "homeScore": 116,
+      "awayScore": 120,
+      "gameStatus": "live",
+      "scheduledStartTime": "2026-01-07T00:00:00.000Z",
+      "actualStartTime": null,
+      "lastUpdated": "2026-01-08T09:30:28.807Z",
+      "scoreHistory": [
+        {
+          "awayScore": 120,
+          "homeScore": 116,
+          "recordedAt": "2026-01-08T09:25:43.607Z",
+          "currentQuarter": 4,
+          "gameClockSeconds": 0
+        }
+      ],
+      "rollingWindows": {},
+      "triggersFired": [],
+      "lastEvaluationAt": null,
+      "createdAt": "2026-01-08T09:25:43.710Z",
+      "updatedAt": "2026-01-08T09:30:28.890Z"
+    },
+    {
+      "gameId": "DAL@SAC-2026-01-06",
+      "homeTeam": "SAC",
+      "awayTeam": "DAL",
+      "currentQuarter": 4,
+      "gameClockSeconds": 0,
+      "homeScore": 98,
+      "awayScore": 100,
+      "gameStatus": "live",
+      "scheduledStartTime": "2026-01-07T04:00:00.000Z",
+      "actualStartTime": null,
+      "lastUpdated": "2026-01-08T09:30:28.807Z",
+      "scoreHistory": [
+        {
+          "awayScore": 100,
+          "homeScore": 98,
+          "recordedAt": "2026-01-08T09:25:43.608Z",
+          "currentQuarter": 4,
+          "gameClockSeconds": 0
+        }
+      ],
+      "rollingWindows": {},
+      "triggersFired": [],
+      "lastEvaluationAt": null,
+      "createdAt": "2026-01-08T09:25:43.710Z",
+      "updatedAt": "2026-01-08T09:30:28.890Z"
+    },
+    {
+      "gameId": "LAL@NOP-2026-01-06",
+      "homeTeam": "NOP",
+      "awayTeam": "LAL",
+      "currentQuarter": 4,
+      "gameClockSeconds": 0,
+      "homeScore": 103,
+      "awayScore": 111,
+      "gameStatus": "live",
+      "scheduledStartTime": "2026-01-07T01:00:00.000Z",
+      "actualStartTime": null,
+      "lastUpdated": "2026-01-08T09:30:28.807Z",
+      "scoreHistory": [
+        {
+          "awayScore": 111,
+          "homeScore": 103,
+          "recordedAt": "2026-01-08T09:25:43.608Z",
+          "currentQuarter": 4,
+          "gameClockSeconds": 0
+        }
+      ],
+      "rollingWindows": {},
+      "triggersFired": [],
+      "lastEvaluationAt": null,
+      "createdAt": "2026-01-08T09:25:43.710Z",
+      "updatedAt": "2026-01-08T09:30:28.890Z"
+    },
+    {
+      "gameId": "MIA@MIN-2026-01-06",
+      "homeTeam": "MIN",
+      "awayTeam": "MIA",
+      "currentQuarter": 4,
+      "gameClockSeconds": 0,
+      "homeScore": 122,
+      "awayScore": 94,
+      "gameStatus": "live",
+      "scheduledStartTime": "2026-01-07T01:00:00.000Z",
+      "actualStartTime": null,
+      "lastUpdated": "2026-01-08T09:30:28.807Z",
+      "scoreHistory": [
+        {
+          "awayScore": 94,
+          "homeScore": 122,
+          "recordedAt": "2026-01-08T09:25:43.608Z",
+          "currentQuarter": 4,
+          "gameClockSeconds": 0
+        }
+      ],
+      "rollingWindows": {},
+      "triggersFired": [],
+      "lastEvaluationAt": null,
+      "createdAt": "2026-01-08T09:25:43.710Z",
+      "updatedAt": "2026-01-08T09:30:28.890Z"
+    },
+    {
+      "gameId": "SAS@MEM-2026-01-06",
+      "homeTeam": "MEM",
+      "awayTeam": "SAS",
+      "currentQuarter": 4,
+      "gameClockSeconds": 0,
+      "homeScore": 106,
+      "awayScore": 105,
+      "gameStatus": "live",
+      "scheduledStartTime": "2026-01-07T01:00:00.000Z",
+      "actualStartTime": null,
+      "lastUpdated": "2026-01-08T09:30:28.807Z",
+      "scoreHistory": [
+        {
+          "awayScore": 105,
+          "homeScore": 106,
+          "recordedAt": "2026-01-08T09:25:43.608Z",
+          "currentQuarter": 4,
+          "gameClockSeconds": 0
+        }
+      ],
+      "rollingWindows": {},
+      "triggersFired": [],
+      "lastEvaluationAt": null,
+      "createdAt": "2026-01-08T09:25:43.710Z",
+      "updatedAt": "2026-01-08T09:30:28.890Z"
+    },
+    {
+      "gameId": "ORL@WAS-2026-01-06",
+      "homeTeam": "WAS",
+      "awayTeam": "ORL",
+      "currentQuarter": 4,
+      "gameClockSeconds": 0,
+      "homeScore": 120,
+      "awayScore": 112,
+      "gameStatus": "live",
+      "scheduledStartTime": "2026-01-07T00:00:00.000Z",
+      "actualStartTime": null,
+      "lastUpdated": "2026-01-08T09:30:28.807Z",
+      "scoreHistory": [
+        {
+          "awayScore": 112,
+          "homeScore": 120,
+          "recordedAt": "2026-01-08T09:25:43.608Z",
+          "currentQuarter": 4,
+          "gameClockSeconds": 0
+        }
+      ],
+      "rollingWindows": {},
+      "triggersFired": [],
+      "lastEvaluationAt": null,
+      "createdAt": "2026-01-08T09:25:43.710Z",
+      "updatedAt": "2026-01-08T09:30:28.890Z"
+    }
+  ]
+}
+```
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ GET /triggers/metrics
+───────────────────────────────────────────────────────────────────────────────
+Status:   200
+Duration: 255ms
+Success:  true
+
+Response:
+```json
+{
+  "count": 1,
+  "metrics": [
+    {
+      "id": 1,
+      "triggerId": "scoring-run-10-120s",
+      "hitRateOverall": null,
+      "hitRateRecent": null,
+      "averageDeltaVsPregame": null,
+      "lastOccurrenceGameId": null,
+      "lastOccurredAt": null,
+      "sampleSize": null,
+      "data": null,
+      "trigger": {
+        "triggerId": "scoring-run-10-120s",
+        "sport": "NBA",
+        "triggerName": "10+ Point Scoring Run (2 Minutes)",
+        "description": "One team scores 10 or more unanswered points within 120 seconds",
+        "conditionType": "scoring_run",
+        "parameters": {
+          "points": 10,
+          "unanswered": true,
+          "timeWindowSeconds": 120,
+          "minPointsPerPossession": 2
+        },
+        "outcomeType": "full_game_total",
+        "isRepeatable": true,
+        "isActive": true,
+        "createdAt": "2026-01-01T00:00:00.000Z",
+        "updatedAt": "2026-01-01T00:00:00.000Z"
+      }
+    }
+  ]
+}
+```
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ GET /alerts/recent
+───────────────────────────────────────────────────────────────────────────────
+Status:   200
+Duration: 199ms
+Success:  true
+
+Response:
+```json
+{
+  "count": 0,
+  "alerts": []
+}
+```
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ GET /scanner/status
+───────────────────────────────────────────────────────────────────────────────
+Status:   200
+Duration: 875ms
+Success:  true
+
+Response:
+```json
+{
+  "healthy": false,
+  "status": "stopped",
+  "nbaApiAvailable": true,
+  "stats": {
+    "status": "stopped",
+    "gamesScanned": 0,
+    "triggersEvaluated": 0,
+    "alertsSent": 0,
+    "errors": 0,
+    "lastScanTime": null,
+    "lastScanDurationMs": 0,
+    "uptime": 0
+  }
+}
+```
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ GET /scanner/games
+───────────────────────────────────────────────────────────────────────────────
+Status:   200
+Duration: 3ms
+Success:  true
+
+Response:
+```json
+{
+  "count": 0,
+  "games": []
+}
+```
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ GET /scanner/evaluators
+───────────────────────────────────────────────────────────────────────────────
+Status:   200
+Duration: 3ms
+Success:  true
+
+Response:
+```json
+{
+  "valid": true,
+  "missingTypes": [],
+  "coveredTriggers": 5,
+  "uncoveredTriggers": []
+}
+```
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ GET /simulate/scenarios
+───────────────────────────────────────────────────────────────────────────────
+Status:   200
+Duration: 2ms
+Success:  true
+
+Response:
+```json
+{
+  "count": 5,
+  "scenarios": [
+    {
+      "key": "SCORING_RUN_10_0",
+      "name": "10-0 Scoring Run",
+      "description": "Home team goes on a 10-0 run in under 2 minutes"
+    },
+    {
+      "key": "SCORING_DROUGHT",
+      "name": "Scoring Drought",
+      "description": "3+ minute scoring drought in Q3"
+    },
+    {
+      "key": "MULTIPLE_TRIGGERS",
+      "name": "Multiple Triggers",
+      "description": "Both scoring run and drought happen in same game"
+    },
+    {
+      "key": "NORMAL_GAME",
+      "name": "Normal Game",
+      "description": "Back-and-forth game with no trigger conditions"
+    },
+    {
+      "key": "QUICK_BURST",
+      "name": "Quick 8-Point Burst",
+      "description": "Away team scores 8 points in under 60 seconds"
+    }
+  ]
+}
+```
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ POST /scanner/start
+───────────────────────────────────────────────────────────────────────────────
+Status:   200
+Duration: 856ms
+Success:  true
+
+Response:
+```json
+{
+  "message": "Scanner started",
+  "status": "running",
+  "stats": {
+    "status": "running",
+    "gamesScanned": 0,
+    "triggersEvaluated": 0,
+    "alertsSent": 0,
+    "errors": 0,
+    "lastScanTime": null,
+    "lastScanDurationMs": 0,
+    "uptime": 838
+  }
+}
+```
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ GET /scanner/status
+───────────────────────────────────────────────────────────────────────────────
+Status:   200
+Duration: 546ms
+Success:  true
+
+Response:
+```json
+{
+  "healthy": false,
+  "status": "running",
+  "nbaApiAvailable": false,
+  "stats": {
+    "status": "running",
+    "gamesScanned": 0,
+    "triggersEvaluated": 0,
+    "alertsSent": 0,
+    "errors": 0,
+    "lastScanTime": null,
+    "lastScanDurationMs": 0,
+    "uptime": 3396
+  }
+}
+```
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ POST /scanner/pause
+───────────────────────────────────────────────────────────────────────────────
+Status:   200
+Duration: 5ms
+Success:  true
+
+Response:
+```json
+{
+  "message": "Scanner paused",
+  "status": "paused"
+}
+```
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ POST /scanner/resume
+───────────────────────────────────────────────────────────────────────────────
+Status:   200
+Duration: 2ms
+Success:  true
+
+Response:
+```json
+{
+  "message": "Scanner resumed",
+  "status": "running"
+}
+```
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ POST /scanner/stop
+───────────────────────────────────────────────────────────────────────────────
+Status:   200
+Duration: 2ms
+Success:  true
+
+Response:
+```json
+{
+  "message": "Scanner stopped",
+  "status": "stopped"
+}
+```
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ POST /simulate/SCORING_RUN_10_0?speed=100
+───────────────────────────────────────────────────────────────────────────────
+Status:   200
+Duration: 1844ms
+Success:  true
+
+Response:
+```json
+{
+  "success": true,
+  "result": {
+    "scenario": "10-0 Scoring Run",
+    "duration": 85,
+    "triggersDetected": 0,
+    "alertsSent": 0,
+    "events": [
+      {
+        "time": 0,
+        "type": "score",
+        "details": "Game started: Celtics @ Lakers (48-45)"
+      },
+      {
+        "time": 10,
+        "type": "score",
+        "details": "Lakers +2 Layup (Score: 48-47)"
+      },
+      {
+        "time": 30,
+        "type": "score",
+        "details": "Lakers +3 3-pointer (Score: 48-50)"
+      },
+      {
+        "time": 55,
+        "type": "score",
+        "details": "Lakers +2 Dunk (Score: 48-52)"
+      },
+      {
+        "time": 85,
+        "type": "score",
+        "details": "Lakers +3 3-pointer (Score: 48-55)"
+      }
+    ]
+  }
+}
+```
+
+═══════════════════════════════════════════════════════════════════════════════
+

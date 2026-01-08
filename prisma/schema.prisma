@@ -1,0 +1,120 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model TriggerDefinition {
+  triggerId         String                     @id @map("trigger_id")
+  sport             String
+  triggerName       String                     @map("trigger_name")
+  description       String
+  conditionType     String                     @map("condition_type")
+  parameters        Json
+  outcomeType       String                     @map("outcome_type")
+  isRepeatable      Boolean                    @map("is_repeatable")
+  isActive          Boolean                    @map("is_active")
+  createdAt         DateTime                   @map("created_at")
+  updatedAt         DateTime                   @map("updated_at")
+  evaluationResults TriggerEvaluationResult[]
+  historicalMetrics TriggerHistoricalMetric[]
+  alerts            Alert[]
+}
+
+model GameState {
+  gameId           String                     @id @map("game_id")
+  homeTeam         String                     @map("home_team")
+  awayTeam         String                     @map("away_team")
+  currentQuarter   Int                        @map("current_quarter")
+  gameClockSeconds Int                        @map("game_clock_seconds")
+  homeScore        Int                        @map("home_score")
+  awayScore        Int                        @map("away_score")
+  gameStatus       String                     @map("game_status")
+  scheduledStartTime DateTime                 @map("scheduled_start_time")
+  actualStartTime  DateTime?                  @map("actual_start_time")
+  lastUpdated      DateTime                   @map("last_updated")
+  scoreHistory     Json?                      @map("score_history")
+  rollingWindows   Json?                      @map("rolling_windows")
+  triggersFired    Json?                      @map("triggers_fired")
+  lastEvaluationAt DateTime?                  @map("last_evaluation_at")
+  createdAt        DateTime                   @default(now()) @map("created_at")
+  updatedAt        DateTime                   @updatedAt @map("updated_at")
+  oddsSnapshots    OddsSnapshot[]
+  evaluationResults TriggerEvaluationResult[]
+  alerts           Alert[]
+}
+
+model TriggerEvaluationResult {
+  id                String    @id @default(uuid())
+  triggerId         String    @map("trigger_id")
+  gameId            String    @map("game_id")
+  timestampFired    DateTime  @map("timestamp_fired")
+  conditionSnapshot Json      @map("condition_snapshot")
+  historicalMetrics Json?     @map("historical_metrics")
+  triggerParameters Json      @map("trigger_parameters")
+  isProcessed       Boolean   @default(false) @map("is_processed")
+  notes             String?
+  trigger           TriggerDefinition @relation(fields: [triggerId], references: [triggerId])
+  game              GameState?        @relation(fields: [gameId], references: [gameId])
+  alerts            Alert[]
+
+  @@index([triggerId])
+  @@index([gameId])
+  @@index([timestampFired])
+}
+
+model OddsSnapshot {
+  snapshotId     String   @id @map("snapshot_id")
+  gameId         String   @map("game_id")
+  sportsbookName String   @map("sportsbook_name")
+  marketType     String   @map("market_type")
+  lineValue      Float    @map("line_value")
+  oddsOver       Float?   @map("odds_over")
+  oddsUnder      Float?   @map("odds_under")
+  team           String?
+  timestamp      DateTime
+  isLive         Boolean  @map("is_live")
+  metadata       Json?
+  game           GameState? @relation(fields: [gameId], references: [gameId])
+
+  @@index([gameId])
+  @@index([marketType])
+  @@index([timestamp])
+}
+
+model TriggerHistoricalMetric {
+  id                    Int      @id @default(autoincrement())
+  triggerId             String   @map("trigger_id")
+  hitRateOverall        Float?   @map("hit_rate_overall")
+  hitRateRecent         Float?   @map("hit_rate_recent")
+  averageDeltaVsPregame Float?   @map("average_delta_vs_pregame")
+  lastOccurrenceGameId  String?  @map("last_occurrence_game_id")
+  lastOccurredAt        DateTime? @map("last_occurred_at")
+  sampleSize            Int?     @map("sample_size")
+  data                  Json?
+  trigger               TriggerDefinition @relation(fields: [triggerId], references: [triggerId])
+
+  @@unique([triggerId])
+  @@index([triggerId])
+}
+
+model Alert {
+  id                        String   @id @default(uuid())
+  triggerEvaluationResultId String   @map("trigger_evaluation_result_id")
+  triggerId                 String   @map("trigger_id")
+  gameId                    String   @map("game_id")
+  alertPayload              Json     @map("alert_payload")
+  emittedAt                 DateTime @default(now()) @map("emitted_at")
+  deliveryChannel           String   @map("delivery_channel")
+  status                    String
+  triggerEvaluationResult   TriggerEvaluationResult @relation(fields: [triggerEvaluationResultId], references: [id])
+  trigger                   TriggerDefinition       @relation(fields: [triggerId], references: [triggerId])
+  game                      GameState?              @relation(fields: [gameId], references: [gameId])
+
+  @@index([gameId])
+  @@index([triggerId])
+  @@index([emittedAt])
+}
